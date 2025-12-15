@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package regionalcluster.v1;
+
+option go_package = "github.com/josejulio/regional-cluster-api/api/regionalcluster/v1";
+
+// The response message containing the greetings
+message CreateClusterResponse {
+  string ClusterId = 1;
+}

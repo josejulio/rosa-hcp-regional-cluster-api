@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package regionalcluster.v1;
+
+import "google/api/annotations.proto";
+import "regionalcluster/v1/create_cluster_request.proto";
+import "regionalcluster/v1/create_cluster_response.proto";
+
+option go_package = "github.com/josejulio/regional-cluster-api/api/regionalcluster/v1";
+
+
+// The greeting service definition.
+service RegionalCluster {
+  // Sends a greeting
+  rpc CreateCluster (CreateClusterRequest) returns (CreateClusterResponse) {
+    option (google.api.http) = {
+      post: "/cluster",
+      body: "*"
+    };
+  }
+}

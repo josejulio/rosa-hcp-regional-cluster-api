@@ -1,0 +1,45 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: RegionalCluster API
+    description: The greeting service definition.
+    version: 0.0.1
+paths:
+    /cluster:
+        post:
+            tags:
+                - RegionalCluster
+            description: Sends a greeting
+            operationId: RegionalCluster_CreateCluster
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/regionalcluster.v1.CreateClusterRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/regionalcluster.v1.CreateClusterResponse'
+components:
+    schemas:
+        regionalcluster.v1.CreateClusterRequest:
+            type: object
+            properties:
+                principalId:
+                    type: string
+                workspaceId:
+                    type: string
+        regionalcluster.v1.CreateClusterResponse:
+            type: object
+            properties:
+                ClusterId:
+                    type: string
+            description: The response message containing the greetings
+tags:
+    - name: RegionalCluster
