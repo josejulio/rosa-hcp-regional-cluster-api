@@ -20,6 +20,8 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	RegionalCluster_CreateCluster_FullMethodName = "/regionalcluster.v1.RegionalCluster/CreateCluster"
+	RegionalCluster_Health_FullMethodName        = "/regionalcluster.v1.RegionalCluster/Health"
+	RegionalCluster_Readiness_FullMethodName     = "/regionalcluster.v1.RegionalCluster/Readiness"
 )
 
 // RegionalClusterClient is the client API for RegionalCluster service.
@@ -30,6 +32,10 @@ const (
 type RegionalClusterClient interface {
 	// Sends a greeting
 	CreateCluster(ctx context.Context, in *CreateClusterRequest, opts ...grpc.CallOption) (*CreateClusterResponse, error)
+	// Health check endpoint
+	Health(ctx context.Context, in *HealthRequest, opts ...grpc.CallOption) (*HealthResponse, error)
+	// Readiness check endpoint
+	Readiness(ctx context.Context, in *ReadinessRequest, opts ...grpc.CallOption) (*ReadinessResponse, error)
 }
 
 type regionalClusterClient struct {
@@ -50,6 +56,26 @@ func (c *regionalClusterClient) CreateCluster(ctx context.Context, in *CreateClu
 	return out, nil
 }
 
+func (c *regionalClusterClient) Health(ctx context.Context, in *HealthRequest, opts ...grpc.CallOption) (*HealthResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HealthResponse)
+	err := c.cc.Invoke(ctx, RegionalCluster_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *regionalClusterClient) Readiness(ctx context.Context, in *ReadinessRequest, opts ...grpc.CallOption) (*ReadinessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadinessResponse)
+	err := c.cc.Invoke(ctx, RegionalCluster_Readiness_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RegionalClusterServer is the server API for RegionalCluster service.
 // All implementations must embed UnimplementedRegionalClusterServer
 // for forward compatibility.
@@ -58,6 +84,10 @@ func (c *regionalClusterClient) CreateCluster(ctx context.Context, in *CreateClu
 type RegionalClusterServer interface {
 	// Sends a greeting
 	CreateCluster(context.Context, *CreateClusterRequest) (*CreateClusterResponse, error)
+	// Health check endpoint
+	Health(context.Context, *HealthRequest) (*HealthResponse, error)
+	// Readiness check endpoint
+	Readiness(context.Context, *ReadinessRequest) (*ReadinessResponse, error)
 	mustEmbedUnimplementedRegionalClusterServer()
 }
 
@@ -70,6 +100,12 @@ type UnimplementedRegionalClusterServer struct{}
 
 func (UnimplementedRegionalClusterServer) CreateCluster(context.Context, *CreateClusterRequest) (*CreateClusterResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCluster not implemented")
+}
+func (UnimplementedRegionalClusterServer) Health(context.Context, *HealthRequest) (*HealthResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedRegionalClusterServer) Readiness(context.Context, *ReadinessRequest) (*ReadinessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Readiness not implemented")
 }
 func (UnimplementedRegionalClusterServer) mustEmbedUnimplementedRegionalClusterServer() {}
 func (UnimplementedRegionalClusterServer) testEmbeddedByValue()                         {}
@@ -110,6 +146,42 @@ func _RegionalCluster_CreateCluster_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RegionalCluster_Health_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HealthRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RegionalClusterServer).Health(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RegionalCluster_Health_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RegionalClusterServer).Health(ctx, req.(*HealthRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RegionalCluster_Readiness_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadinessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RegionalClusterServer).Readiness(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RegionalCluster_Readiness_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RegionalClusterServer).Readiness(ctx, req.(*ReadinessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RegionalCluster_ServiceDesc is the grpc.ServiceDesc for RegionalCluster service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -120,6 +192,14 @@ var RegionalCluster_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateCluster",
 			Handler:    _RegionalCluster_CreateCluster_Handler,
+		},
+		{
+			MethodName: "Health",
+			Handler:    _RegionalCluster_Health_Handler,
+		},
+		{
+			MethodName: "Readiness",
+			Handler:    _RegionalCluster_Readiness_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

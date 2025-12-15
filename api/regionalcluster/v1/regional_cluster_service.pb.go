@@ -25,19 +25,30 @@ var File_regionalcluster_v1_regional_cluster_service_proto protoreflect.FileDesc
 
 const file_regionalcluster_v1_regional_cluster_service_proto_rawDesc = "" +
 	"\n" +
-	"1regionalcluster/v1/regional_cluster_service.proto\x12\x12regionalcluster.v1\x1a\x1cgoogle/api/annotations.proto\x1a/regionalcluster/v1/create_cluster_request.proto\x1a0regionalcluster/v1/create_cluster_response.proto2\x8c\x01\n" +
+	"1regionalcluster/v1/regional_cluster_service.proto\x12\x12regionalcluster.v1\x1a\x1cgoogle/api/annotations.proto\x1a/regionalcluster/v1/create_cluster_request.proto\x1a0regionalcluster/v1/create_cluster_response.proto\x1a'regionalcluster/v1/health_request.proto\x1a(regionalcluster/v1/health_response.proto\x1a*regionalcluster/v1/readiness_request.proto\x1a+regionalcluster/v1/readiness_response.proto2\xda\x02\n" +
 	"\x0fRegionalCluster\x12y\n" +
-	"\rCreateCluster\x12(.regionalcluster.v1.CreateClusterRequest\x1a).regionalcluster.v1.CreateClusterResponse\"\x13\x82\xd3\xe4\x93\x02\r:\x01*\"\b/clusterBBZ@github.com/josejulio/regional-cluster-api/api/regionalcluster/v1b\x06proto3"
+	"\rCreateCluster\x12(.regionalcluster.v1.CreateClusterRequest\x1a).regionalcluster.v1.CreateClusterResponse\"\x13\x82\xd3\xe4\x93\x02\r:\x01*\"\b/cluster\x12a\n" +
+	"\x06Health\x12!.regionalcluster.v1.HealthRequest\x1a\".regionalcluster.v1.HealthResponse\"\x10\x82\xd3\xe4\x93\x02\n" +
+	"\x12\b/healthz\x12i\n" +
+	"\tReadiness\x12$.regionalcluster.v1.ReadinessRequest\x1a%.regionalcluster.v1.ReadinessResponse\"\x0f\x82\xd3\xe4\x93\x02\t\x12\a/readyzBBZ@github.com/josejulio/regional-cluster-api/api/regionalcluster/v1b\x06proto3"
 
 var file_regionalcluster_v1_regional_cluster_service_proto_goTypes = []any{
 	(*CreateClusterRequest)(nil),  // 0: regionalcluster.v1.CreateClusterRequest
-	(*CreateClusterResponse)(nil), // 1: regionalcluster.v1.CreateClusterResponse
+	(*HealthRequest)(nil),         // 1: regionalcluster.v1.HealthRequest
+	(*ReadinessRequest)(nil),      // 2: regionalcluster.v1.ReadinessRequest
+	(*CreateClusterResponse)(nil), // 3: regionalcluster.v1.CreateClusterResponse
+	(*HealthResponse)(nil),        // 4: regionalcluster.v1.HealthResponse
+	(*ReadinessResponse)(nil),     // 5: regionalcluster.v1.ReadinessResponse
 }
 var file_regionalcluster_v1_regional_cluster_service_proto_depIdxs = []int32{
 	0, // 0: regionalcluster.v1.RegionalCluster.CreateCluster:input_type -> regionalcluster.v1.CreateClusterRequest
-	1, // 1: regionalcluster.v1.RegionalCluster.CreateCluster:output_type -> regionalcluster.v1.CreateClusterResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: regionalcluster.v1.RegionalCluster.Health:input_type -> regionalcluster.v1.HealthRequest
+	2, // 2: regionalcluster.v1.RegionalCluster.Readiness:input_type -> regionalcluster.v1.ReadinessRequest
+	3, // 3: regionalcluster.v1.RegionalCluster.CreateCluster:output_type -> regionalcluster.v1.CreateClusterResponse
+	4, // 4: regionalcluster.v1.RegionalCluster.Health:output_type -> regionalcluster.v1.HealthResponse
+	5, // 5: regionalcluster.v1.RegionalCluster.Readiness:output_type -> regionalcluster.v1.ReadinessResponse
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -50,6 +61,10 @@ func file_regionalcluster_v1_regional_cluster_service_proto_init() {
 	}
 	file_regionalcluster_v1_create_cluster_request_proto_init()
 	file_regionalcluster_v1_create_cluster_response_proto_init()
+	file_regionalcluster_v1_health_request_proto_init()
+	file_regionalcluster_v1_health_response_proto_init()
+	file_regionalcluster_v1_readiness_request_proto_init()
+	file_regionalcluster_v1_readiness_response_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

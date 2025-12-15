@@ -5,6 +5,10 @@ package regionalcluster.v1;
 import "google/api/annotations.proto";
 import "regionalcluster/v1/create_cluster_request.proto";
 import "regionalcluster/v1/create_cluster_response.proto";
+import "regionalcluster/v1/health_request.proto";
+import "regionalcluster/v1/health_response.proto";
+import "regionalcluster/v1/readiness_request.proto";
+import "regionalcluster/v1/readiness_response.proto";
 
 option go_package = "github.com/josejulio/regional-cluster-api/api/regionalcluster/v1";
 
@@ -16,6 +20,20 @@ service RegionalCluster {
     option (google.api.http) = {
       post: "/cluster",
       body: "*"
+    };
+  }
+
+  // Health check endpoint
+  rpc Health (HealthRequest) returns (HealthResponse) {
+    option (google.api.http) = {
+      get: "/healthz"
+    };
+  }
+
+  // Readiness check endpoint
+  rpc Readiness (ReadinessRequest) returns (ReadinessResponse) {
+    option (google.api.http) = {
+      get: "/readyz"
     };
   }
 }

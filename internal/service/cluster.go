@@ -22,3 +22,15 @@ func (s *ClusterService) CreateCluster(ctx context.Context, in *v1.CreateCluster
 	}
 	return c, nil
 }
+
+func (s *ClusterService) Health(ctx context.Context, in *v1.HealthRequest) (*v1.HealthResponse, error) {
+	return &v1.HealthResponse{
+		Status: "OK",
+	}, nil
+}
+
+func (s *ClusterService) Readiness(ctx context.Context, in *v1.ReadinessRequest) (*v1.ReadinessResponse, error) {
+	return &v1.ReadinessResponse{
+		Status: "OK",
+	}, nil
+}

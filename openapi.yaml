@@ -26,6 +26,32 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/regionalcluster.v1.CreateClusterResponse'
+    /healthz:
+        get:
+            tags:
+                - RegionalCluster
+            description: Health check endpoint
+            operationId: RegionalCluster_Health
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/regionalcluster.v1.HealthResponse'
+    /readyz:
+        get:
+            tags:
+                - RegionalCluster
+            description: Readiness check endpoint
+            operationId: RegionalCluster_Readiness
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/regionalcluster.v1.ReadinessResponse'
 components:
     schemas:
         regionalcluster.v1.CreateClusterRequest:
@@ -41,5 +67,15 @@ components:
                 ClusterId:
                     type: string
             description: The response message containing the greetings
+        regionalcluster.v1.HealthResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        regionalcluster.v1.ReadinessResponse:
+            type: object
+            properties:
+                status:
+                    type: string
 tags:
     - name: RegionalCluster

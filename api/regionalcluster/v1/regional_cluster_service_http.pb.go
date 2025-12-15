@@ -20,15 +20,23 @@ var _ = binding.EncodeURL
 const _ = http.SupportPackageIsVersion1
 
 const OperationRegionalClusterCreateCluster = "/regionalcluster.v1.RegionalCluster/CreateCluster"
+const OperationRegionalClusterHealth = "/regionalcluster.v1.RegionalCluster/Health"
+const OperationRegionalClusterReadiness = "/regionalcluster.v1.RegionalCluster/Readiness"
 
 type RegionalClusterHTTPServer interface {
 	// CreateCluster Sends a greeting
 	CreateCluster(context.Context, *CreateClusterRequest) (*CreateClusterResponse, error)
+	// Health Health check endpoint
+	Health(context.Context, *HealthRequest) (*HealthResponse, error)
+	// Readiness Readiness check endpoint
+	Readiness(context.Context, *ReadinessRequest) (*ReadinessResponse, error)
 }
 
 func RegisterRegionalClusterHTTPServer(s *http.Server, srv RegionalClusterHTTPServer) {
 	r := s.Route("/")
 	r.POST("/cluster", _RegionalCluster_CreateCluster0_HTTP_Handler(srv))
+	r.GET("/healthz", _RegionalCluster_Health0_HTTP_Handler(srv))
+	r.GET("/readyz", _RegionalCluster_Readiness0_HTTP_Handler(srv))
 }
 
 func _RegionalCluster_CreateCluster0_HTTP_Handler(srv RegionalClusterHTTPServer) func(ctx http.Context) error {
@@ -53,9 +61,51 @@ func _RegionalCluster_CreateCluster0_HTTP_Handler(srv RegionalClusterHTTPServer)
 	}
 }
 
+func _RegionalCluster_Health0_HTTP_Handler(srv RegionalClusterHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in HealthRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationRegionalClusterHealth)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.Health(ctx, req.(*HealthRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*HealthResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _RegionalCluster_Readiness0_HTTP_Handler(srv RegionalClusterHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReadinessRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationRegionalClusterReadiness)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.Readiness(ctx, req.(*ReadinessRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReadinessResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type RegionalClusterHTTPClient interface {
 	// CreateCluster Sends a greeting
 	CreateCluster(ctx context.Context, req *CreateClusterRequest, opts ...http.CallOption) (rsp *CreateClusterResponse, err error)
+	// Health Health check endpoint
+	Health(ctx context.Context, req *HealthRequest, opts ...http.CallOption) (rsp *HealthResponse, err error)
+	// Readiness Readiness check endpoint
+	Readiness(ctx context.Context, req *ReadinessRequest, opts ...http.CallOption) (rsp *ReadinessResponse, err error)
 }
 
 type RegionalClusterHTTPClientImpl struct {
@@ -74,6 +124,34 @@ func (c *RegionalClusterHTTPClientImpl) CreateCluster(ctx context.Context, in *C
 	opts = append(opts, http.Operation(OperationRegionalClusterCreateCluster))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Health Health check endpoint
+func (c *RegionalClusterHTTPClientImpl) Health(ctx context.Context, in *HealthRequest, opts ...http.CallOption) (*HealthResponse, error) {
+	var out HealthResponse
+	pattern := "/healthz"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationRegionalClusterHealth))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Readiness Readiness check endpoint
+func (c *RegionalClusterHTTPClientImpl) Readiness(ctx context.Context, in *ReadinessRequest, opts ...http.CallOption) (*ReadinessResponse, error) {
+	var out ReadinessResponse
+	pattern := "/readyz"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationRegionalClusterReadiness))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

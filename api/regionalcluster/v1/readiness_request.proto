@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package regionalcluster.v1;
+
+option go_package = "github.com/josejulio/regional-cluster-api/api/regionalcluster/v1";
+
+message ReadinessRequest {
+}
